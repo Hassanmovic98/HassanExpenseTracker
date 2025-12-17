@@ -1,14 +1,10 @@
 package org.example.Data.model;
 
-
-
-
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -39,7 +35,7 @@ public class Budget {
     private LocalDate endDate;
 
     @CreationTimestamp
-    @Column(name = "end_date",nullable = false, updatable = false)
+    @Column(name = "created_at",nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
 
@@ -48,5 +44,8 @@ public class Budget {
     @JoinColumn(name= "user_id", nullable =false)
     private User user;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id", nullable = false)
+    private Category category;
 
 }
